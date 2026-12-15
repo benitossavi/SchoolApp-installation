@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchoolApp — Installation</title>
+<meta name="description" content="Installer SchoolApp, logiciel de gestion scolaire : guides et téléchargements.">
+<style>
+:root{--entete:#18244F;--bandeau:#22357A;--fond:#0F172A;--carte:#1B2438;--bord:#2F3B57;--accent:#F2B705;--texte:#E5E7EB;--doux:#9CA3AF}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.65}
+header{background:var(--entete);position:sticky;top:0;z-index:10}
+.barre{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+.marque img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.actif{background:rgba(255,255,255,.18);font-weight:600}
+.bandeau{background:var(--bandeau);color:#fff;text-align:center;padding:42px 16px 40px}
+.bandeau h1{margin:0;font-size:2rem;font-weight:700}
+.bandeau p{margin:12px 0 0;opacity:.95}
+main{max-width:860px;margin:24px auto;padding:0 16px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:22px 24px;margin-bottom:18px}
+.carte h2{color:var(--accent);margin:0 0 14px;font-size:1.3rem;scroll-margin-top:80px}
+.carte h3{color:#FCE08A;margin:1.4em 0 .5em;font-size:1.05rem;scroll-margin-top:80px}
+a{color:var(--accent)}
+strong{color:#fff}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.93rem;display:block;overflow-x:auto}
+th{background:#26324F;color:#fff;text-align:left}
+th,td{border:1px solid var(--bord);padding:8px 11px;vertical-align:top}
+code{background:#0F172A;color:#FCE08A;padding:2px 6px;border-radius:4px;font-size:.88em;font-family:Consolas,"Courier New",monospace}
+pre{background:#0A1020;border:1px solid var(--bord);padding:14px 16px;border-radius:8px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;color:#E5E7EB;font-size:.9em}
+.copier{position:absolute;top:8px;right:8px;background:var(--accent);color:#18244F;font-weight:600;border:0;border-radius:5px;padding:3px 10px;font-size:.8rem;cursor:pointer}
+blockquote{margin:1em 0;padding:8px 16px;background:#16203A;border-left:4px solid var(--accent);border-radius:4px}
+blockquote p{margin:.3em 0}
+hr{display:none}
+li{margin:.2em 0}
+footer{text-align:center;color:var(--doux);font-size:.88rem;padding:10px 16px 36px}
+@media (max-width:640px){.bandeau h1{font-size:1.5rem}nav{margin-left:0}}
+</style></head>
+<body>
+<header><div class="barre"><a class="marque" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">SchoolApp</a><nav><a href="index.html" class="actif">Accueil</a><a href="guide-1.html" class="">Guide 1</a><a href="guide-2.html" class="">Guide 2</a><a href="https://github.com/benitossavi/SchoolApp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
+<div class="bandeau"><h1>SchoolApp — Installation</h1><p>Installer SchoolApp dans votre école, sans déplacement</p></div>
+<main>
+<section class="carte"><p><strong>SchoolApp</strong> est un logiciel de gestion scolaire : élèves et inscriptions, notes et bulletins
+(primaire et secondaire), scolarité et finances, personnel et paie, emploi du temps et cahier de
+texte, messagerie, espace parent…</p>
+<p>Ce dépôt contient <strong>le programme d'installation</strong> et <strong>les guides</strong> pour qu'une école installe
+SchoolApp elle-même, sans déplacement de l'éditeur.</p>
+<blockquote>
+<p>Site de présentation : <a href="https://benitossavi.github.io/SchoolApp/">https://benitossavi.github.io/SchoolApp/</a></p>
+<p>Éditeur : <strong>SCHILOLOGISTIC TEC</strong></p>
+<p>Contact : <strong>Benoît TOSSAVI</strong> — <strong>benitossavi@ymail.com</strong> — appel et WhatsApp <strong>+229 01 97 12 80 94</strong></p>
+</blockquote></section><section class="carte"><h2 id="quel-mode-dinstallation-choisir-">Quel mode d'installation choisir ?</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Mode 1 — PC de l'école + Tailscale Funnel</strong></th>
+<th><strong>Mode 2 — Serveur loué chez un hébergeur</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Où tourne l'application</td>
+<td>Sur un PC Windows de l'école</td>
+<td>Sur un serveur (VPS Linux) loué</td>
+</tr>
+<tr>
+<td>Adresse Internet</td>
+<td><code>https://&lt;nom&gt;.&lt;réseau&gt;.ts.net</code> (gratuite)</td>
+<td>Votre propre nom de domaine, ex. <code>https://schoolapp.monecole.org</code></td>
+</tr>
+<tr>
+<td>Coût</td>
+<td>Gratuit (hors électricité et Internet)</td>
+<td>Location du serveur + nom de domaine (par an)</td>
+</tr>
+<tr>
+<td>Disponibilité</td>
+<td>Seulement quand le PC est allumé et connecté</td>
+<td>24 h/24</td>
+</tr>
+<tr>
+<td>Compétences</td>
+<td>Savoir lancer un programme d'installation</td>
+<td>Savoir copier-coller des commandes (guidé pas à pas)</td>
+</tr>
+<tr>
+<td>Durée</td>
+<td>30 à 45 minutes</td>
+<td>45 à 60 minutes, + délai du nom de domaine</td>
+</tr>
+<tr>
+<td>Guide</td>
+<td><strong><a href="guide-1.html">Guide 1</a></strong></td>
+<td><strong><a href="guide-2.html">Guide 2</a></strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>En résumé :</strong> pour commencer simplement, choisissez le <strong>mode 1</strong>. Si l'application doit être
+accessible à tout moment, ou si plusieurs écoles l'utilisent, choisissez le <strong>mode 2</strong>.</p>
+<p><strong>Vous préférez ne pas installer vous-même ?</strong> L'installation et la formation dans votre école
+(avec la reprise de vos listes Excel) sont proposées pour <strong>75 000 F CFA, une seule fois</strong>.
+Offre de lancement : <strong>installation offerte aux 5 premières écoles</strong>.</p></section><section class="carte"><h2 id="téléchargements">Téléchargements</h2>
+<p>Les fichiers à télécharger sont dans la page
+<strong><a href="https://github.com/benitossavi/SchoolApp-installation/releases/latest">Téléchargements (dernière version)</a></strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Setup_SchoolApp_&lt;version&gt;.exe</code></td>
+<td>Mode 1 — PC Windows de l'école</td>
+</tr>
+<tr>
+<td><code>schoolapp-linux-x64.tar.gz</code></td>
+<td>Mode 2 — serveur Linux</td>
+</tr>
+<tr>
+<td><code>installer-schoolapp.sh</code></td>
+<td>Mode 2 — script d'installation du serveur (aussi dans ce dépôt, dossier <a href="https://github.com/benitossavi/SchoolApp-installation/blob/main/linux/installer-schoolapp.sh"><code>linux/</code></a>)</td>
+</tr>
+</tbody>
+</table>
+<p>L'installation est <strong>neuve et vide</strong> : elle ne contient que les réglages de base. Aucune donnée
+d'une autre école n'est fournie.</p></section><section class="carte"><h2 id="après-linstallation">Après l'installation</h2>
+<ol>
+<li><strong>Envoyez l'adresse de votre application</strong> à l'éditeur (benitossavi@ymail.com).
+    Il crée à distance votre école et le compte de votre administrateur.</li>
+<li><strong>Préparez vos listes Excel</strong> (élèves, classes, personnel) : l'éditeur peut les reprendre
+    pour vous éviter de tout ressaisir.</li>
+<li><strong>30 jours d'essai gratuit</strong>, sans engagement. L'abonnement se paie ensuite par
+    <strong>Mobile Money (MTN, Moov)</strong>, depuis le menu <strong>Paramètres &gt; Abonnement</strong>, et se prolonge tout seul.
+    Sans abonnement, l'application reste consultable mais plus aucune saisie n'est possible.</li>
+<li><strong>Mises à jour</strong> : elles sont proposées dans l'application ; un administrateur les installe
+    en un clic, quand il le décide.</li>
+</ol></section><section class="carte"><h2 id="abonnement">Abonnement</h2>
+<p>Même prix pour toutes les écoles, <strong>sans limite d'élèves ni d'utilisateurs</strong> (en F CFA) :</p>
+<table>
+<thead>
+<tr>
+<th>Formule</th>
+<th>Prix</th>
+<th>Par mois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 mois</td>
+<td>10 000</td>
+<td>10 000</td>
+</tr>
+<tr>
+<td>2 mois</td>
+<td>19 000</td>
+<td>9 500</td>
+</tr>
+<tr>
+<td>3 mois (un trimestre)</td>
+<td>27 000</td>
+<td>9 000</td>
+</tr>
+<tr>
+<td>6 mois (deux trimestres)</td>
+<td>50 000</td>
+<td>8 333</td>
+</tr>
+<tr>
+<td>9 mois — l'année scolaire</td>
+<td>72 000</td>
+<td>8 000</td>
+</tr>
+<tr>
+<td>1 an — meilleur prix</td>
+<td>90 000</td>
+<td>7 500</td>
+</tr>
+</tbody>
+</table></section><section class="carte"><h2 id="besoin-daide-">Besoin d'aide ?</h2>
+<p>Écrivez à <strong>benitossavi@ymail.com</strong>, ou appelez / écrivez sur WhatsApp au <strong>+229 01 97 12 80 94</strong>,
+en indiquant :</p>
+<ul>
+<li>le mode d'installation (1 ou 2) ;</li>
+<li>l'étape où vous êtes bloqué ;</li>
+<li>une <strong>photo ou capture</strong> du message d'erreur.</li>
+</ul>
+<p>Ne communiquez jamais vos mots de passe (PostgreSQL, Tailscale, comptes de l'application) par
+e-mail ou par WhatsApp.</p></section>
+</main>
+<footer>SchoolApp — éditeur SCHILOLOGISTIC TEC · Benoît TOSSAVI · <a href="mailto:benitossavi@ymail.com">benitossavi@ymail.com</a> · +229 01 97 12 80 94 · <a href="https://benitossavi.github.io/SchoolApp/">Site de SchoolApp</a></footer>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var b=document.createElement('button');b.className='copier';b.textContent='Copier';
+  b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/Copier$/,'').trim()).then(function(){b.textContent='Copié !';setTimeout(function(){b.textContent='Copier'},1500)})};
+  p.appendChild(b);
+});
+</script>
+</body></html>

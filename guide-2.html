@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchoolApp — Guide 2 — Serveur loué (VPS Linux)</title>
+<meta name="description" content="Installer SchoolApp, logiciel de gestion scolaire : guides et téléchargements.">
+<style>
+:root{--entete:#18244F;--bandeau:#22357A;--fond:#0F172A;--carte:#1B2438;--bord:#2F3B57;--accent:#F2B705;--texte:#E5E7EB;--doux:#9CA3AF}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.65}
+header{background:var(--entete);position:sticky;top:0;z-index:10}
+.barre{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+.marque img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.actif{background:rgba(255,255,255,.18);font-weight:600}
+.bandeau{background:var(--bandeau);color:#fff;text-align:center;padding:42px 16px 40px}
+.bandeau h1{margin:0;font-size:2rem;font-weight:700}
+.bandeau p{margin:12px 0 0;opacity:.95}
+main{max-width:860px;margin:24px auto;padding:0 16px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:22px 24px;margin-bottom:18px}
+.carte h2{color:var(--accent);margin:0 0 14px;font-size:1.3rem;scroll-margin-top:80px}
+.carte h3{color:#FCE08A;margin:1.4em 0 .5em;font-size:1.05rem;scroll-margin-top:80px}
+a{color:var(--accent)}
+strong{color:#fff}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.93rem;display:block;overflow-x:auto}
+th{background:#26324F;color:#fff;text-align:left}
+th,td{border:1px solid var(--bord);padding:8px 11px;vertical-align:top}
+code{background:#0F172A;color:#FCE08A;padding:2px 6px;border-radius:4px;font-size:.88em;font-family:Consolas,"Courier New",monospace}
+pre{background:#0A1020;border:1px solid var(--bord);padding:14px 16px;border-radius:8px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;color:#E5E7EB;font-size:.9em}
+.copier{position:absolute;top:8px;right:8px;background:var(--accent);color:#18244F;font-weight:600;border:0;border-radius:5px;padding:3px 10px;font-size:.8rem;cursor:pointer}
+blockquote{margin:1em 0;padding:8px 16px;background:#16203A;border-left:4px solid var(--accent);border-radius:4px}
+blockquote p{margin:.3em 0}
+hr{display:none}
+li{margin:.2em 0}
+footer{text-align:center;color:var(--doux);font-size:.88rem;padding:10px 16px 36px}
+@media (max-width:640px){.bandeau h1{font-size:1.5rem}nav{margin-left:0}}
+</style></head>
+<body>
+<header><div class="barre"><a class="marque" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">SchoolApp</a><nav><a href="index.html" class="">Accueil</a><a href="guide-1.html" class="">Guide 1</a><a href="guide-2.html" class="actif">Guide 2</a><a href="https://github.com/benitossavi/SchoolApp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
+<div class="bandeau"><h1>Guide 2 — Héberger SchoolApp sur un serveur loué (VPS Linux + nom de domaine)</h1><p>Mode 2 — sur un serveur loué, avec votre nom de domaine</p></div>
+<main>
+<section class="carte"><p>Dans ce mode, SchoolApp tourne sur un <strong>serveur loué chez un hébergeur</strong>, allumé 24 h/24.
+Elle est accessible à <strong>votre propre adresse</strong>, en HTTPS, par exemple :</p>
+<pre><code>https://schoolapp.monecole.org
+</code></pre>
+<p>Aucun PC de l'école ne doit rester allumé. Un <strong>script d'installation</strong> fait tout le travail :
+il suffit de copier-coller quelques commandes, en suivant ce guide.</p>
+<p><a href="index.html">← Retour à l'accueil</a></p></section><section class="carte"><h2 id="sommaire">Sommaire</h2>
+<ol>
+<li><a href="#1-ce-quil-vous-faut">Ce qu'il vous faut</a></li>
+<li><a href="#2-louer-le-serveur-vps">Louer le serveur (VPS)</a></li>
+<li><a href="#3-acheter-le-nom-de-domaine">Acheter le nom de domaine</a></li>
+<li><a href="#4-faire-pointer-le-domaine-vers-le-serveur">Faire pointer le domaine vers le serveur</a></li>
+<li><a href="#5-se-connecter-au-serveur">Se connecter au serveur</a></li>
+<li><a href="#6-installer-schoolapp">Installer SchoolApp</a></li>
+<li><a href="#7-premier-accès">Premier accès</a></li>
+<li><a href="#8-au-quotidien--sauvegardes-et-mises-à-jour">Au quotidien : sauvegardes et mises à jour</a></li>
+<li><a href="#9-en-cas-de-problème">En cas de problème</a></li>
+</ol></section><section class="carte"><h2 id="1-ce-quil-vous-faut">1. Ce qu'il vous faut</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Un VPS Linux</strong></td>
+<td><strong>Ubuntu 24.04 LTS</strong> (ou 22.04, ou Debian 12), processeur x86_64. <strong>2 vCPU, 4 Go de mémoire, 40 Go de disque</strong> au minimum.</td>
+</tr>
+<tr>
+<td><strong>Un nom de domaine</strong></td>
+<td>Ex. <code>monecole.org</code>. SchoolApp utilisera un sous-domaine, ex. <code>schoolapp.monecole.org</code>.</td>
+</tr>
+<tr>
+<td><strong>L'adresse e-mail de l'école</strong></td>
+<td>Pour les comptes chez l'hébergeur et le registraire, et les avis du certificat HTTPS.</td>
+</tr>
+<tr>
+<td><strong>Un PC Windows</strong></td>
+<td>Pour se connecter au serveur (PowerShell, déjà présent dans Windows).</td>
+</tr>
+<tr>
+<td><strong>Du temps</strong></td>
+<td>45 à 60 minutes, plus le délai d'activation du nom de domaine (de quelques minutes à quelques heures).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Plusieurs écoles ou beaucoup d'utilisateurs en même temps ?</strong> Prévoyez un serveur plus
+puissant (par exemple 8 Go de mémoire).</p>
+</blockquote></section><section class="carte"><h2 id="2-louer-le-serveur-vps">2. Louer le serveur (VPS)</h2>
+<ol>
+<li>Choisissez un hébergeur de <strong>VPS</strong> (serveur privé virtuel), par exemple Contabo, Hostinger,
+    OVHcloud, Hetzner…</li>
+<li>Choisissez une offre avec au moins <strong>2 vCPU, 4 Go de RAM et 40 Go de disque</strong>.</li>
+<li>Système d'exploitation : <strong>Ubuntu 24.04 LTS</strong> (sans panneau de contrôle, sans application
+    préinstallée).</li>
+<li>Choisissez un <strong>mot de passe root</strong> solide (ou une clé SSH) et <strong>notez-le</strong>.</li>
+<li>Une fois le serveur prêt, l'hébergeur vous envoie (souvent par e-mail) :<ul>
+<li>l'<strong>adresse IP</strong> du serveur, ex. <code>203.0.113.25</code> ;</li>
+<li>l'utilisateur <strong>root</strong> et son mot de passe.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Notez l'adresse IP</strong>, elle sert aux deux étapes suivantes.</p></section><section class="carte"><h2 id="3-acheter-le-nom-de-domaine">3. Acheter le nom de domaine</h2>
+<ol>
+<li>Chez un <strong>registraire</strong> (Namecheap, OVHcloud, Gandi…, ou l'hébergeur lui-même), achetez le
+    nom de domaine de l'école, ex. <code>monecole.org</code>.</li>
+<li>Choisissez le <strong>sous-domaine</strong> de l'application, ex. <code>schoolapp.monecole.org</code>.</li>
+</ol></section><section class="carte"><h2 id="4-faire-pointer-le-domaine-vers-le-serveur">4. Faire pointer le domaine vers le serveur</h2>
+<p>Dans l'espace client du registraire, ouvrez la <strong>gestion DNS</strong> du domaine et ajoutez :</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Nom (hôte)</th>
+<th>Valeur</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><code>schoolapp</code></td>
+<td>l'adresse IP du serveur, ex. <code>203.0.113.25</code></td>
+<td>Automatique (ou 300)</td>
+</tr>
+</tbody>
+</table>
+<p>Le changement prend de <strong>quelques minutes à quelques heures</strong>. Pour vérifier, sur votre PC, dans
+PowerShell :</p>
+<pre><code class="language-powershell">nslookup schoolapp.monecole.org
+</code></pre>
+<p>La réponse doit afficher l'<strong>adresse IP du serveur</strong>. Vous pouvez continuer avant : le script
+active alors le HTTPS plus tard (voir l'étape 6).</p></section><section class="carte"><h2 id="5-se-connecter-au-serveur">5. Se connecter au serveur</h2>
+<p>Sur votre PC Windows, ouvrez <strong>PowerShell</strong> (menu Démarrer &gt; tapez <em>PowerShell</em>), puis :</p>
+<pre><code class="language-powershell">ssh root@203.0.113.25
+</code></pre>
+<p><em>(Remplacez par l'adresse IP de votre serveur.)</em></p>
+<ul>
+<li>À la première connexion, tapez <strong>yes</strong> pour accepter le serveur.</li>
+<li>Saisissez le <strong>mot de passe root</strong> : rien ne s'affiche pendant la frappe, c'est normal.</li>
+<li>Vous êtes connecté quand l'invite ressemble à <code>root@nom-du-serveur:~#</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Coller une commande</strong> dans PowerShell : <strong>clic droit</strong> dans la fenêtre.</p>
+</blockquote></section><section class="carte"><h2 id="6-installer-schoolapp">6. Installer SchoolApp</h2>
+<h3 id="61-mettre-le-serveur-à-jour">6.1 Mettre le serveur à jour</h3>
+<pre><code class="language-bash">apt update &amp;&amp; apt -y upgrade
+</code></pre>
+<p>S'il le demande, redémarrez (<code>reboot</code>), patientez une minute, puis reconnectez-vous (étape 5).</p>
+<h3 id="62-télécharger-le-script-et-lapplication">6.2 Télécharger le script et l'application</h3>
+<pre><code class="language-bash">cd /root
+curl -fLO https://github.com/benitossavi/SchoolApp-installation/releases/latest/download/installer-schoolapp.sh
+curl -fLO https://github.com/benitossavi/SchoolApp-installation/releases/latest/download/schoolapp-linux-x64.tar.gz
+</code></pre>
+<h3 id="63-lancer-linstallation">6.3 Lancer l'installation</h3>
+<pre><code class="language-bash">sudo bash installer-schoolapp.sh
+</code></pre>
+<p>Le script vous demande :</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adresse du site</strong></td>
+<td>Le sous-domaine choisi, ex. <code>schoolapp.monecole.org</code> (sans <code>https://</code>).</td>
+</tr>
+<tr>
+<td><strong>E-mail de l'école</strong></td>
+<td>Il reçoit les avis du certificat HTTPS.</td>
+</tr>
+<tr>
+<td><strong>Mot de passe de la base de données</strong></td>
+<td>À choisir (règles ci-dessous). Saisi deux fois, il ne s'affiche pas. <strong>Notez-le.</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mot de passe de la base</strong> : 8 caractères au moins, sans espace, guillemet <code>"</code>, apostrophe <code>'</code>, ni les caractères <code>; % ^ &amp; | &lt; &gt;</code>.</p>
+<p>Il fait ensuite tout seul, en 8 étapes (5 à 15 minutes) :</p>
+<ol>
+<li>installation de PostgreSQL (base de données), Nginx (serveur web) et Certbot (certificat HTTPS) ;</li>
+<li>vérification que le nom de domaine pointe vers le serveur ;</li>
+<li>installation de SchoolApp dans <code>/opt/schoolapp</code> ;</li>
+<li>création de la base de données (réglages de base, aucune donnée d'école) ;</li>
+<li>démarrage de l'application, qui redémarre aussi toute seule avec le serveur ;</li>
+<li>publication du site sur votre adresse ;</li>
+<li>pare-feu (seuls SSH, HTTP et HTTPS sont ouverts) et <strong>certificat HTTPS</strong> gratuit (Let's Encrypt, renouvelé automatiquement) ;</li>
+<li>sauvegarde automatique chaque soir à 19 h 30.</li>
+</ol>
+<p>À la fin, il affiche <strong>l'adresse du site</strong>. Les informations d'installation, dont le mot de
+passe de la base, sont enregistrées dans <code>/root/schoolapp-acces.txt</code>, lisible par root seulement.</p>
+<h3 id="64-si-le-https-na-pas-pu-être-activé">6.4 Si le HTTPS n'a pas pu être activé</h3>
+<p>C'est le cas si le nom de domaine ne pointait pas encore vers le serveur. Le site fonctionne
+alors en <code>http://</code>. Quand <code>nslookup</code> affiche la bonne adresse IP (étape 4), lancez :</p>
+<pre><code class="language-bash">sudo certbot --nginx -d schoolapp.monecole.org -m email@ecole.org --agree-tos --redirect
+</code></pre>
+<p><em>(Remplacez l'adresse du site et l'e-mail.)</em></p></section><section class="carte"><h2 id="7-premier-accès">7. Premier accès</h2>
+<ol>
+<li>Ouvrez <code>https://schoolapp.monecole.org</code> dans un navigateur : la page de connexion s'affiche.</li>
+<li><strong>Envoyez cette adresse</strong> à l'éditeur : <strong>benitossavi@ymail.com</strong>
+    (ou par WhatsApp au <strong>+229 01 97 12 80 94</strong>, sans aucun mot de passe).</li>
+<li>L'éditeur s'y connecte à distance et crée :<ul>
+<li>votre <strong>école</strong> ;</li>
+<li>le <strong>compte de votre administrateur</strong> (directeur, censeur, secrétaire général…).</li>
+</ul>
+</li>
+<li>Vous recevez l'identifiant et le mot de passe provisoire : <strong>changez-le</strong> dès la première
+    connexion (menu <strong>Mon profil</strong>).</li>
+<li><strong>Reprise de vos listes Excel</strong> : envoyez à l'éditeur vos listes d'élèves, de classes et de
+    personnel ; elles sont importées dans l'application.</li>
+</ol>
+<p><strong>Période d'essai et abonnement</strong> : l'application est utilisable gratuitement pendant <strong>30 jours</strong>,
+sans engagement. L'abonnement se paie ensuite par <strong>Mobile Money (MTN, Moov)</strong> depuis
+<strong>Paramètres &gt; Abonnement</strong>, et se prolonge tout seul.</p>
+<p><strong>Traduction automatique</strong> : si le navigateur propose de traduire la page, refusez
+(<strong>Ne jamais traduire ce site</strong>) : elle empêche l'application de réagir aux clics.</p></section><section class="carte"><h2 id="8-au-quotidien--sauvegardes-et-mises-à-jour">8. Au quotidien : sauvegardes et mises à jour</h2>
+<h3 id="sauvegardes">Sauvegardes</h3>
+<ul>
+<li>Automatiques <strong>chaque soir à 19 h 30</strong>, dans <code>/var/backups/schoolapp</code> (30 jours conservés).</li>
+<li>Activez aussi la <strong>sauvegarde quotidienne sur le Google Drive de l'école</strong>, proposée dans l'application.</li>
+<li>Activez aussi, si possible, les <strong>sauvegardes (snapshots)</strong> proposées par l'hébergeur.</li>
+</ul>
+<p>Pour faire une <strong>sauvegarde immédiate</strong> :</p>
+<pre><code class="language-bash">sudo schoolapp-sauvegarde
+</code></pre>
+<p><strong>Copiez régulièrement les sauvegardes hors du serveur.</strong> Depuis votre PC, dans PowerShell :</p>
+<pre><code class="language-powershell">scp root@203.0.113.25:/var/backups/schoolapp/*.backup .
+</code></pre>
+<h3 id="mises-à-jour">Mises à jour</h3>
+<p>Quand l'éditeur annonce une nouvelle version, connectez-vous au serveur (étape 5) puis :</p>
+<pre><code class="language-bash">cd /root
+rm -f installer-schoolapp.sh schoolapp-linux-x64.tar.gz
+curl -fLO https://github.com/benitossavi/SchoolApp-installation/releases/latest/download/installer-schoolapp.sh
+curl -fLO https://github.com/benitossavi/SchoolApp-installation/releases/latest/download/schoolapp-linux-x64.tar.gz
+sudo bash installer-schoolapp.sh --mise-a-jour
+</code></pre>
+<p>Le script <strong>sauvegarde la base</strong>, remplace l'application en <strong>gardant votre configuration</strong>, met
+la base à jour, puis redémarre. En cas d'échec, il <strong>revient automatiquement à la version
+précédente</strong>.</p>
+<h3 id="sécurité-du-serveur">Sécurité du serveur</h3>
+<ul>
+<li>Gardez le système à jour, une fois par mois : <code>apt update &amp;&amp; apt -y upgrade</code>.</li>
+<li>Ne communiquez jamais le mot de passe root ni celui de la base.</li>
+</ul></section><section class="carte"><h2 id="9-en-cas-de-problème">9. En cas de problème</h2>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssh</code> : <em>Connection timed out</em></td>
+<td>Vérifiez l'adresse IP et que le serveur est démarré (espace client de l'hébergeur).</td>
+</tr>
+<tr>
+<td><code>ssh</code> : <em>Permission denied</em></td>
+<td>Mot de passe root incorrect : réinitialisez-le depuis l'espace client de l'hébergeur.</td>
+</tr>
+<tr>
+<td>« … pointe vers rien au lieu de … »</td>
+<td>Le DNS n'est pas encore actif ou mal saisi (étape 4). L'installation continue ; activez le HTTPS plus tard (6.4).</td>
+</tr>
+<tr>
+<td>Le certificat HTTPS échoue</td>
+<td>Vérifiez avec <code>nslookup</code> que le domaine pointe vers le serveur, attendez, puis relancez la commande de l'étape 6.4.</td>
+</tr>
+<tr>
+<td>Le site affiche <em>502 Bad Gateway</em></td>
+<td>L'application est arrêtée ou en cours de démarrage. Patientez 30 secondes, puis : <code>sudo systemctl restart schoolapp-api schoolapp-site</code></td>
+</tr>
+<tr>
+<td>Les boutons ne réagissent plus</td>
+<td>Désactivez la <strong>traduction automatique</strong> du navigateur, puis rechargez la page (F5).</td>
+</tr>
+<tr>
+<td>« L'installation s'est arrêtée (ligne …) »</td>
+<td>Faites une <strong>capture de l'écran</strong> et envoyez-la à l'éditeur.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Commandes utiles pour l'assistance</strong> (à envoyer à l'éditeur avec une capture) :</p>
+<pre><code class="language-bash">sudo systemctl status schoolapp-api schoolapp-site --no-pager
+sudo journalctl -u schoolapp-site -n 50 --no-pager
+sudo journalctl -u schoolapp-api -n 50 --no-pager
+</code></pre>
+<p>Écrivez à <strong>benitossavi@ymail.com</strong> ou sur WhatsApp au <strong>+229 01 97 12 80 94</strong>, en précisant
+l'<strong>étape</strong> concernée. Ne transmettez jamais vos mots de passe.</p>
+<p><a href="index.html">← Retour à l'accueil</a></p></section>
+</main>
+<footer>SchoolApp — éditeur SCHILOLOGISTIC TEC · Benoît TOSSAVI · <a href="mailto:benitossavi@ymail.com">benitossavi@ymail.com</a> · +229 01 97 12 80 94 · <a href="https://benitossavi.github.io/SchoolApp/">Site de SchoolApp</a></footer>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var b=document.createElement('button');b.className='copier';b.textContent='Copier';
+  b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/Copier$/,'').trim()).then(function(){b.textContent='Copié !';setTimeout(function(){b.textContent='Copier'},1500)})};
+  p.appendChild(b);
+});
+</script>
+</body></html>
